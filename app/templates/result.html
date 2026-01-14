@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-box">
+    <h1>テスト完了！</h1>
+    <p>{{ genre }} の結果</p>
+    
+    <div class="result-message" style="margin: 20px 0;">
+        <h2 style="font-size: 2.5rem; color: #2c3e50;">
+            10問中 <span style="color: #e74c3c; font-size: 3.5rem;">{{ score }}</span> 問正解
+        </h2>
+    </div>
+
+    <div class="score-info" style="margin-bottom: 30px; padding: 15px; background: #ecf0f1; border-radius: 8px;">
+        <p>あなたの累計獲得スコア</p>
+        <h3>{{ total_score }} 点</h3>
+    </div>
+
+    <div class="action-buttons">
+        <a href="{{ url_for('select_genre') }}">
+            <button style="background-color: #3498db; color: white;">もう一度挑戦する</button>
+        </a>
+        <br>
+        <a href="{{ url_for('index') }}" style="color: #7f8c8d; text-decoration: none; font-size: 0.9rem;">トップへ戻る</a>
+    </div>
+</div>
+{% endblock %}

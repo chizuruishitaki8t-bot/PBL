@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-box">
+    <h1>難易度を選択</h1>
+    <p>今の自分に合ったレベルを選ぼう！</p>
+
+    
+    <div class="level-container" style="margin-top: 30px;">
+        <a href="/quiz/{{ genre_id }}/easy">
+            <button class="level-btn" style="border-left: 8px solid #2ecc71;">初級 (Easy)</button>
+        </a>
+        
+        <a href="/quiz/{{ genre_id }}/medium">
+            <button class="level-btn" style="border-left: 8px solid #f1c40f;">中級 (Medium)</button>
+        </a>
+        
+        <a href="/quiz/{{ genre_id }}/hard">
+            <button class="level-btn" style="border-left: 8px solid #e74c3c;">上級 (Hard)</button>
+        </a>
+    </div>
+
+    <p style="margin-top: 20px;">
+        <a href="{{ url_for('select_genre') }}" style="color: #34495e;">← 科目選択に戻る</a>
+    </p>
+</div>
+
+<style>
+    .level-btn {
+        background: white;
+        color: #333;
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+        text-align: left;
+        padding-left: 20px;
+    }
+    .level-btn:hover {
+        background: #f0f4f8;
+        transform: translateX(5px);
+    }
+</style>
+{% endblock %}

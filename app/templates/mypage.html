@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-box" style="width: 90%; max-width: 600px;">
+    <h1>成績記録</h1>
+    
+    <div style="margin: 20px 0; border: 1px solid #ddd; border-radius: 10px; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead style="background: #f8f9fa;">
+                <tr>
+                    <th style="padding: 10px; border-bottom: 2px solid #ddd;">科目</th>
+                    <th style="padding: 10px; border-bottom: 2px solid #ddd;">正解数</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in history %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px;">{{ result.genre }}</td>
+                    <td style="padding: 10px;">{{ result.score }} / 10</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <a href="{{ url_for('select_genre') }}"><button>クイズを解く</button></a>
+</div>
+{% endblock %}

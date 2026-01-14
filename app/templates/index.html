@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-box">
+    <div class="quiz-header" style="display: flex; justify-content: space-between;">
+        <span class="badge">第 {{ q_num }} / 10 問</span>
+        <span id="timer" class="badge" style="background-color: #e74c3c;">残り 30 秒</span>
+    </div>
+
+    <h2 class="question-text">{{ question }}</h2>
+
+    <form id="quiz-form" action="{{ url_for('answer') }}" method="POST" class="choice-form">
+        <input type="hidden" name="correct_answer" value="{{ correct }}">
+        
+        <div class="choices-container">
+            {% for choice in choices %}
+                <button type="submit" name="choice" value="{{ choice }}" class="choice-button">
+                    {{ choice }}
+                </button>
+            {% endfor %}
+        </div>
+    </form>
+</div>
+
+<script>
+    let timeLeft = 30; // 制限時間（秒）
+    const timerElement = document.getElementById('timer');
+    const formElement = document.getElementById('quiz-form');
+
+    const countDown = setInterval(() => {
+        timeLeft--;
+        timerElement.innerText = "残り " + timeLeft + " 秒";
+
+        if (timeLeft <= 0) {
+            clearInterval(countDown);
+            // 0秒になったら自動で送信（未回答として処理）
+            formElement.submit();
+        }
+    }, 1000);
+</script>
+{% endblock %}

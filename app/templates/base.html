@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+    <title>SPI対策クイズアプリ</title>
+</head>
+<body>
+    <nav style="background: #2c3e50; padding: 10px; color: white; display: flex; justify-content: space-around; align-items: center;">
+        <strong>SPI対策アプリ</strong>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('select_genre') }}" style="color: white; text-decoration: none;">クイズ</a>
+            <a href="{{ url_for('mypage') }}" style="color: white; text-decoration: none;">成績確認</a>
+            <a href="{{ url_for('logout') }}" style="color: white; text-decoration: none;">ログアウト</a>
+            <span>👤 {{ current_user.username }}</span>
+        {% endif %}
+    </nav>
+
+    <style>
+       
+        body {
+            background-color: rgb(255, 0, 136) !important;
+        }
+    </style>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

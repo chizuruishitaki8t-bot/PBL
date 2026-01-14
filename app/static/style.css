@@ -1,0 +1,124 @@
+/* 全体の設定 */
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: #f0f2f5; /* 少しグレーがかった落ち着いた背景 */
+    margin: 0;
+    color: #333;
+}
+
+/* ナビゲーションバー */
+nav {
+    background: linear-gradient(135deg, #2c3e50, #4ca1af); /* グラデーションで高級感 */
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* メインコンテンツの器 */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding: 20px;
+}
+
+/* クイズボックス（白いカード風） */
+.quiz-box {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* 柔らかい影 */
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* 見出し */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+/* 問題文 */
+.question-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    text-align: left;
+    border-left: 5px solid #3498db;
+    padding-left: 15px;
+}
+
+/* 選択肢ボタン */
+/* 選択肢ボタンの修正 */
+.choice-button {
+    display: block;
+    width: 100%;
+    background-color: #ffffff; /* 背景は白 */
+    color: #333333;           /* 文字色は濃いグレー（重要！） */
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: left;         /* SPIっぽく左寄せ */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.choice-button:hover {
+    border-color: #3498db;
+    background-color: #f7fbff;
+    color: #3498db;           /* ホバー時は青色に */
+}
+
+
+/* 共通ボタン（ログインや登録用） */
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* バッジ（第◯問、タイマーなど） */
+.badge {
+    background: #e9ecef;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+/* 成績テーブル */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #777;
+}

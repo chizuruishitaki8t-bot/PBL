@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-box">
+    <h1>科目を選択してください</h1>
+    <div class="level-container" style="margin-top: 30px;">
+        <a href="{{ url_for('start_quiz', genre='math') }}">
+            <button class="level-btn" style="border-left: 8px solid #3498db;">数学 (非言語)</button>
+        </a>
+        
+        <a href="{{ url_for('start_quiz', genre='verbal') }}">
+            <button class="level-btn" style="border-left: 8px solid #e67e22;">言語 (国語)</button>
+        </a>
+
+        <a href="{{ url_for('current_affairs') }}">
+            <button class="level-btn" style="border-left: 8px solid #9b59b6;">時事ニュース対策</button>
+        </a>
+    </div>
+</div>
+{% endblock %}
